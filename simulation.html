@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Allocation Strategies</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/simulation.css">
+</head>
+<body data-page="simulation">
+<main id="content">
+
+  <div class="chooser">
+    <select id="mode" aria-label="Experiment">
+      <option value="variable">To allocate memory with variable partitions</option>
+      <option value="fixed">To allocate memory with fixed partitions</option>
+      <option value="compare">To compare all four placement policies</option>
+    </select>
+    <button id="select" class="blue" type="button">Select</button>
+  </div>
+
+  <div class="bench">
+    <section class="inputs" aria-labelledby="h-in">
+      <h2 id="h-in">USER INPUTS</h2>
+
+      <h3>Memory</h3>
+      <div id="scheme" class="choices" role="radiogroup" aria-label="Partitioning">
+        <label data-for="variable"><input type="radio" name="scheme" value="variable">Variable</label>
+        <label data-for="equal"><input type="radio" name="scheme" value="equal">Equal</label>
+        <label data-for="unequal"><input type="radio" name="scheme" value="unequal">Unequal</label>
+      </div>
+      <div class="slider" id="row-memory">
+        <input type="range" id="memory" min="200" max="2000" step="10" aria-labelledby="l-memory">
+        <span class="ticks" aria-hidden="true"></span>
+        <label id="l-memory" for="memory">size: <output id="o-memory"></output></label>
+      </div>
+      <div class="slider" id="row-count">
+        <input type="range" id="count" min="2" max="12" step="1" aria-labelledby="l-count">
+        <span class="ticks" aria-hidden="true"></span>
+        <label id="l-count" for="count">partitions: <output id="o-count"></output></label>
+      </div>
+      <div class="field" id="row-parts">
+        <input type="text" id="parts" autocomplete="off" spellcheck="false" aria-describedby="o-parts">
+        <label for="parts">partition sizes: <output id="o-parts"></output></label>
+      </div>
+      <label class="check" id="row-merge"><input type="checkbox" id="merge">Merge neighbouring holes</label>
+
+      <div id="row-policy">
+        <h3>Placement Policy</h3>
+        <div id="policy" class="choices two" role="radiogroup" aria-label="Placement policy"></div>
+      </div>
+
+      <h3>Request Sequence</h3>
+      <div class="field"><select id="preset" aria-label="Request sequence"></select><button type="button" class="small" id="shuffle" hidden>New random sequence</button></div>
+      <div class="slider">
+        <input type="range" id="size" min="10" max="600" step="10" aria-labelledby="l-size">
+        <span class="ticks" aria-hidden="true"></span>
+        <label id="l-size" for="size">size of <span id="next-name"></span>: <output id="o-size"></output></label>
+      </div>
+      <div class="adders">
+        <button type="button" class="small" id="add">Allocate</button>
+        <select id="victim" aria-label="Process to free"></select>
+        <button type="button" class="small" id="free">Free</button>
+      </div>
+
+      <button id="submit" class="blue wide" type="button">Submit</button>
+    </section>
+
+    <section class="calc off" id="calc" aria-labelledby="h-calc">
+      <div class="card">
+        <h2 id="h-calc">CALCULATIONS WINDOW</h2>
+        <div class="paper" id="paper" tabindex="0" aria-label="Requests and their results">
+          <p>Each line is one request. Press the run button to carry out the next line and see its result below it.</p>
+          <ol id="lines"></ol>
+        </div>
+        <div class="keys">
+          <button type="button" id="run">Run |<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l8.5 5L2 11z"/></svg></button>
+          <button type="button" id="all">Run all</button>
+          <button type="button" id="back">Back</button>
+          <button type="button" id="restart">Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results off" id="results" aria-labelledby="h-res">
+      <h2 id="h-res">Results</h2>
+      <p id="where" aria-live="polite"></p>
+      <div id="maps"></div>
+      <p class="legend">
+        <span><i class="k used"></i>process</span>
+        <span id="k-hole"><i class="k hole"></i>free</span>
+        <span id="k-waste"><i class="k waste"></i>internal fragmentation</span>
+        <span id="k-pointer"><i class="k pointer"></i>Next-Fit pointer</span>
+      </p>
+      <div id="history"></div>
+    </section>
+  </div>
+
+  <section class="conclusions" aria-labelledby="h-con">
+    <h2 id="h-con">Conclusions</h2>
+    <div id="conclusions" aria-live="polite"></div>
+  </section>
+</main>
+<script src="js/layout.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/simulation.js"></script>
+</body>
+</html>

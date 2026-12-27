@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Allocation Strategies</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="procedure">
+<main id="content">
+<h2>Procedure for the experiment is as follows:</h2>
+<div class="proc">
+<h3>1. Procedure: Select “To allocate memory with variable partitions”</h3>
+<h4>1.1. User Input:</h4>
+<p>1.1.1. Set the memory size with the slider.</p>
+<p>1.1.2. Choose a placement policy, and decide whether neighbouring holes are merged when a process is freed.</p>
+<p>1.1.3. Choose a request sequence. To add your own requests, set a process size and press Allocate, or pick a process and press Free.</p>
+<p>1.1.4. Press the Submit button.</p>
+<h4>1.2. Calculations:</h4>
+<p>1.2.1. Click the Run button to carry out the next request. The holes examined and the hole chosen are printed below that line.</p>
+<p>1.2.2. Watch the request block move past each hole in the memory map. It is drawn to the same scale as the memory.</p>
+<p>1.2.3. Click Run all to play the remaining requests, or Back to undo the last one.</p>
+<h4>1.3. Results:</h4>
+<p>1.3.1. Read utilization, fragmentation and failures beside the memory map. The strip below it shows memory after every request. Click any column to return to that point.</p>
+<p>1.3.2. Change the policy at any time. The same requests are replayed up to the same point.</p>
+<p>1.3.3. Click a process in the memory map to free it immediately. Requests added after the sequence has finished also run immediately.</p>
+<p>1.3.4. The conclusions appear at the bottom after the last request.</p>
+<h3>2. Procedure: Select “To allocate memory with fixed partitions”</h3>
+<h4>2.1. User Input:</h4>
+<p>2.1.1. Choose equal partitions and set the memory size and number of partitions, or choose unequal partitions and type the sizes separated by commas.</p>
+<p>2.1.2. Choose a placement policy and a request sequence, then press Submit.</p>
+<h4>2.2. Calculations and Results:</h4>
+<p>2.2.1. Click Run for each request. The striped part of an occupied partition is internal fragmentation.</p>
+<p>2.2.2. Compare the internal fragmentation of Best-Fit and Worst-Fit on the same sequence.</p>
+<h3>3. Procedure: Select “To compare all four placement policies”</h3>
+<h4>3.1. User Input:</h4>
+<p>3.1.1. Choose variable, equal or unequal partitions, set the memory and choose a request sequence.</p>
+<p>3.1.2. Press Submit.</p>
+<h4>3.2. Calculations and Results:</h4>
+<p>3.2.1. Click Run. All four policies receive the same request at the same time, each in its own memory map.</p>
+<p>3.2.2. Point at a process to find it in all four maps.</p>
+<p>3.2.3. Note the first request at which the maps differ, and the request at which each policy first fails.</p>
+<p>3.2.4. Compare the statistics in the table and read the conclusions.</p>
+</div>
+</main>
+<script src="js/layout.js"></script>
+</body>
+</html>
